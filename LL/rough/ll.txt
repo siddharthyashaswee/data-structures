@@ -1,0 +1,73 @@
+#include<stdio.h>
+#include<malloc.h>
+
+struct node
+{
+	int data;
+	struct node *next;
+};
+struct node *start=NULL;
+void create_node(int x);
+void display_ll();
+void create_ll();
+
+int main()
+{
+		create_ll();
+		display_ll();
+}
+
+void create_ll()
+{	
+	int x;
+	printf("enter -1 to end");
+	printf("enter data:");
+	while(x!=-1)
+	{
+		scanf("%d",&x);
+		create_node(x);
+	}
+}
+
+void create_node(int x)
+{
+	struct node *new_node;
+	new_node=(struct node*)malloc(sizeof(struct node));
+	new_node->data=x;
+	if(start==NULL)
+	{
+		start=new_node;
+		new_node->next=NULL;
+	}
+	else
+	{
+		struct node *ptr;
+		ptr=start;
+		while(ptr->next!=NULL)
+		ptr=ptr->next;
+		ptr->next=new_node;
+		new_node->next=NULL;
+	}
+	return;
+}
+
+void display_ll()
+{
+	struct node *ptr;
+	ptr=start;
+	while(ptr!=NULL)
+	{
+		printf("%d\n",ptr->data);
+		ptr=ptr->next;
+	}
+} 
+
+
+
+
+
+
+
+
+
+
